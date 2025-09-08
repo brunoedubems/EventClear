@@ -12,7 +12,7 @@ public record Evento(
         LocalDateTime dataInicio,
         Date dataFim,
         String identificador,
-        String local,
+        String localEvento,
         String organizador,
         TipoEvento tipo
 ) {}
