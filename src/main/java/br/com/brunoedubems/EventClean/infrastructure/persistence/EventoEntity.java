@@ -3,6 +3,7 @@ package br.com.brunoedubems.EventClean.infrastructure.persistence;
 import br.com.brunoedubems.EventClean.core.enums.TipoEvento;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -13,6 +14,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Builder
 @Table(name = "Eventos")
 public class EventoEntity {
 
@@ -26,13 +28,16 @@ public class EventoEntity {
     private LocalDateTime dataInicio;
 
     @Column(name = "data_fim")
-    private Date dataFim;
+    private LocalDateTime dataFim;
+
     private String identificador;
 
     @Column(name = "local_evento")
     private String localEvento;
     private String organizador;
+    private Integer capacidade;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_evento")
     private TipoEvento tipo;
 }
