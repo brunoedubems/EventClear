@@ -65,6 +65,7 @@ Content-Type: application/json
     "nome": "Festival de Música Independente 22030",
     "descricao": "Evento com diversas bandas e artistas independentes apresentando seus trabalhos autorais.",
     "dataInicio": "2025-07-20T15:00:00",
+    "identificador" "KAS654",
     "dataFim": "2025-07-20T23:59:00",
     "localEvento": "Parque Ibirapuera - São Paulo",
     "capacidade": 3000,
@@ -95,6 +96,7 @@ GET /api/v1/
     "dataInicio": "2025-07-20T15:00:00",
     "dataFim": "2025-07-20T23:59:00",
     "localEvento": "Parque Ibirapuera - São Paulo",
+    "identificador" "KAS654",
     "capacidade": 3000,
     "organizador": "Cultura Livre Produções",
     "tipo": "MUSICA"
@@ -115,7 +117,7 @@ GET /api/v1/identificador/{identificador}
 **Exemplo de requisição:**
 
 ```http
-GET /api/v1/identificador/123
+GET /api/v1/identificador/KAS654
 ```
 
 **Response body (JSON):**
@@ -127,6 +129,7 @@ GET /api/v1/identificador/123
   "descricao": "Evento com diversas bandas e artistas independentes apresentando seus trabalhos autorais.",
   "dataInicio": "2025-07-20T15:00:00",
   "dataFim": "2025-07-20T23:59:00",
+  "identificador" "KAS654",
   "localEvento": "Parque Ibirapuera - São Paulo",
   "capacidade": 3000,
   "organizador": "Cultura Livre Produções",
