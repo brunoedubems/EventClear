@@ -1,6 +1,6 @@
 -- V1 criar table_evento.sql
 CREATE TABLE Eventos(
-    id BIG SERIAL PRIMARY KEY,
+    id BIGSERIAL PRIMARY KEY,
     nome VARCHAR(255) NOT NULL,
     descricao TEXT,
     data_inicio TIMESTAMP NOT NULL,
