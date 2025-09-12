@@ -29,6 +29,7 @@ O objetivo do **EventClear** é fornecer uma solução robusta e bem estruturada
 ## 🧱 Arquitetura
 
 O projeto é dividido em camadas, conforme os princípios da Arquitetura Limpa:
+```text
 src
 ├── core
 │   ├── entities         → Objetos de domínio puros, sem dependências externas (Ex: Evento).
@@ -41,6 +42,7 @@ src
 │   └── presentation     → Controladores REST que expõem a API para o cliente.
 │
 └── EventCleanApplication.java
+```
 
 
 O fluxo de uma requisição segue de fora para dentro: `Controller` -> `UseCase` -> `Entity`.
