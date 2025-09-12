@@ -30,46 +30,74 @@ O projeto segue os princípios da **Clean Architecture**:
 
 ## 🚀 Endpoints disponíveis
 
+
 ### Criar evento
+
+Cria um novo evento no sistema.
+
 ```http
 POST /api/v1/criarevento
+Content-Type: application/json
 ```
+
 **Request body (JSON):**
+
 ```json
 {
-  "nome": "Workshop Clean Architecture",
-  "descricao": "Evento de estudo prático",
-  "data": "2025-09-12"
+  "nome": "Festival de Música Independente 22030",
+  "descricao": "Evento com diversas bandas e artistas independentes apresentando seus trabalhos autorais.",
+  "dataInicio": "2025-07-20T15:00:00",
+  "dataFim": "2025-07-20T23:59:00",
+  "localEvento": "Parque Ibirapuera - São Paulo",
+  "capacidade": 3000,
+  "organizador": "Cultura Livre Produções",
+  "tipo": "MUSICA"
 }
 ```
 
 **Response body (JSON):**
+
 ```json
 {
-  "Mensagem: ": "Evento cadastrado com sucesso no banco de dados",
-  "Dados do evento: ": {
+  "mensagem": "Evento cadastrado com sucesso no banco de dados",
+  "dados": {
     "id": "123",
-    "nome": "Workshop Clean Architecture",
-    "descricao": "Evento de estudo prático",
-    "data": "2025-09-12"
+    "nome": "Festival de Música Independente 22030",
+    "descricao": "Evento com diversas bandas e artistas independentes apresentando seus trabalhos autorais.",
+    "dataInicio": "2025-07-20T15:00:00",
+    "dataFim": "2025-07-20T23:59:00",
+    "localEvento": "Parque Ibirapuera - São Paulo",
+    "capacidade": 3000,
+    "organizador": "Cultura Livre Produções",
+    "tipo": "MUSICA"
   }
 }
 ```
 
 ---
 
-### Listar eventos
+### Listar todos os eventos
+
+Retorna uma lista com todos os eventos cadastrados.
+
 ```http
 GET /api/v1/
 ```
+
 **Response body (JSON):**
+
 ```json
 [
   {
     "id": "123",
-    "nome": "Workshop Clean Architecture",
-    "descricao": "Evento de estudo prático",
-    "data": "2025-09-12"
+    "nome": "Festival de Música Independente 22030",
+    "descricao": "Evento com diversas bandas e artistas independentes apresentando seus trabalhos autorais.",
+    "dataInicio": "2025-07-20T15:00:00",
+    "dataFim": "2025-07-20T23:59:00",
+    "localEvento": "Parque Ibirapuera - São Paulo",
+    "capacidade": 3000,
+    "organizador": "Cultura Livre Produções",
+    "tipo": "MUSICA"
   }
 ]
 ```
@@ -77,25 +105,44 @@ GET /api/v1/
 ---
 
 ### Buscar evento por identificador
+
+Retorna os detalhes de um evento específico pelo seu identificador único.
+
 ```http
 GET /api/v1/identificador/{identificador}
 ```
-**Exemplo:**
+
+**Exemplo de requisição:**
+
 ```http
 GET /api/v1/identificador/123
 ```
 
 **Response body (JSON):**
+
 ```json
 {
   "id": "123",
-  "nome": "Workshop Clean Architecture",
-  "descricao": "Evento de estudo prático",
-  "data": "2025-09-12"
+  "nome": "Festival de Música Independente 22030",
+  "descricao": "Evento com diversas bandas e artistas independentes apresentando seus trabalhos autorais.",
+  "dataInicio": "2025-07-20T15:00:00",
+  "dataFim": "2025-07-20T23:59:00",
+  "localEvento": "Parque Ibirapuera - São Paulo",
+  "capacidade": 3000,
+  "organizador": "Cultura Livre Produções",
+  "tipo": "MUSICA"
 }
 ```
 
 ---
+
+### Observações importantes
+
+* Todos os endpoints seguem o padrão REST.
+* Os objetos enviados ou recebidos utilizam o DTO `EventoDto`.
+* O endpoint de criação (`POST /criarevento`) retorna um `Map<String, Object>` contendo uma mensagem e os dados do evento recém-criado.
+* Os identificadores de eventos são únicos e podem ser utilizados para operações de busca.
+
 
 ## ⚙️ Tecnologias utilizadas
 - **Java 21**
