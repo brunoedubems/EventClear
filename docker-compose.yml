@@ -3,7 +3,7 @@ services:
     image: postgres:15
     container_name: eventclean_db
     environment:
-      POSTGRES_DB: eventClean
+      POSTGRES_DB: eventclean
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 123456789
     ports:
