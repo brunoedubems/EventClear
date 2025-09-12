@@ -2,8 +2,9 @@ package br.com.brunoedubems.EventClean.core.usecases;
 
 import br.com.brunoedubems.EventClean.core.entities.Evento;
 
-public interface buscarEventoCase {
+import java.util.List;
 
-    public Evento execute (Evento evento);
+public interface BuscarEventoUseCase {
+    public List<Evento> execute ();
 
 }
