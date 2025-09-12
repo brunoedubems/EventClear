@@ -14,6 +14,9 @@ public class CriarEventoUseCaseImpl implements CriarEventoUseCase {
 
     @Override
     public Evento execute(Evento evento) {
+        if (eventoGateway.existePorIdentificador(evento.identificador())){
+            throw  new RuntimeException("O identificador numero " + evento.identificador() + " já está em uso para outro evento.");
+        }
         return eventoGateway.criarEvento(evento);
     }
 }
